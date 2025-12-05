@@ -1,7 +1,12 @@
 <?php
 // db_connect.php
 
-// Localhost credentials
+// Detect if running on InfinityFree (live server)
+$isLive = strpos($_SERVER['HTTP_HOST'], 'infinity') !== false ||
+          strpos($_SERVER['HTTP_HOST'], 'kesug') !== false ||
+          strpos($_SERVER['HTTP_HOST'], 'epizy') !== false;
+
+// Localhost settings
 $localConfig = [
     "host" => "localhost",
     "user" => "root",
@@ -9,39 +14,34 @@ $localConfig = [
     "database" => "portfolio"
 ];
 
-// InfinityFree credentials (replace with your own)
+// InfinityFree remote settings
 $remoteConfig = [
     "host" => "sql100.infinityfree.com",
     "user" => "if0_40605830",
     "password" => "57B9WckMk2",
-    "database" => "if0_40605830_portfolio"
+    "database" => "if0_40605830_portfolio" // <-- replace with your real DB name
 ];
 
-// Try connecting to localhost first
-$connection = new mysqli(
-    $localConfig['host'],
-    $localConfig['user'],
-    $localConfig['password'],
-    $localConfig['database']
-);
-
-// If localhost fails, fallback to InfinityFree
-if ($connection->connect_error) {
+// USE REMOTE DB IF LIVE
+if ($isLive) {
     $connection = new mysqli(
         $remoteConfig['host'],
         $remoteConfig['user'],
         $remoteConfig['password'],
         $remoteConfig['database']
     );
-
-    if ($connection->connect_error) {
-        die("Connection failed: " . $connection->connect_error);
-    } else {
-        // Optional: notify that remote database is being used
-        // echo "Connected to remote database!";
-    }
 } else {
-    // Optional: notify that local database is being used
-    // echo "Connected to local database!";
+    // USE LOCALHOST IF DEVELOPING LOCALLY
+    $connection = new mysqli(
+        $localConfig['host'],
+        $localConfig['user'],
+        $localConfig['password'],
+        $localConfig['database']
+    );
+}
+
+// CHECK FOR ERRORS
+if ($connection->connect_error) {
+    die("Database connection failed: " . $connection->connect_error);
 }
 ?>
