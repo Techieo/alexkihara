@@ -1,0 +1,354 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== HEADER & NAV ===== */
+.header {
+  width: 100%;
+  background-color: aliceblue;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 2rem;
+}
+
+/* LOGO */
+.logo {
+  height: 45px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* DESKTOP LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.8rem;
+}
+
+.nav-links a {
+  color: #00d9ff;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: 0.3s ease;
+  text-decoration: none; /* remove underline */
+}
+
+.nav-links a:hover {
+  color: #ff3d02;
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  display: none; /* hidden by default on desktop */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  cursor: pointer;
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1001; /* above mobile menu */
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #00d9ff;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+/* Remove X animation */
+.hamburger.active span {
+  transform: none;
+  opacity: 1;
+}
+
+/* MOBILE MENU SLIDE FROM RIGHT FULL HEIGHT */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -250px; /* start off-screen */
+  width: 250px;   /* menu width */
+  height: 100vh;  /* full viewport height */
+  background-color: aliceblue;
+  text-align: left;
+  overflow-y: auto; /* allows scrolling if content is long */
+  transition: right 0.4s ease;
+  z-index: 1000; /* lower than hamburger */
+  padding-top: 60px; /* space from top */
+  border-left: 2px solid rgba(0,0,0,0.1);
+}
+
+
+
+.mobile-menu.open {
+  right: 0; /* slide in */
+}
+
+.mobile-menu ul {
+  padding: 0 20px;
+  list-style: none;
+  margin: 0;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 12px 0;
+  color: #00d9ff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none; /* no underline */
+  transition: 0.3s ease;
+}
+
+.mobile-menu a:hover {
+  color: #ff3d02;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 820px) {
+  .nav-links {
+    display: none; /* hide desktop links */
+  }
+
+  .hamburger {
+    display: flex; /* show hamburger only on mobile */
+  }
+}
+/* the main section */
+/* the whatsapp styling  */
+/* ===== WHATSAPP FLOATING BUTTON ===== */
+.WHATSAPP {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.WHATSAPP:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+/* main section */
+/* ===== Gallery Section ===== */
+.viewmore2 {
+  padding: 50px 20px;
+  background-color: #f9f9f9;
+}
+
+.viewmore2 .c {
+  text-align: center;
+  color: #ff0202;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+/* Grid layout for images */
+.viewmore2 .politics section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual images */
+.pics {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
+  opacity: 0; /* for fade-in animation */
+  transform: translateY(20px); /* start slightly lower */
+  transition: all 0.6s ease-out;
+}
+
+/* Animation class for scrolling effect */
+.pics.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover effect */
+.pics:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+/* ===== RESPONSIVENESS ===== */
+@media (max-width: 1024px) {
+  .viewmore2 .politics section {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+  }
+}
+
+@media (max-width: 480px) {
+  .viewmore2 .politics section {
+    grid-template-columns: 1fr; /* 1 column on mobile */
+  }
+}
+/* the footer styling  */
+/* the footer styling */
+/* ===== FOOTER ===== */
+footer {
+  background-color: hsl(195, 2%, 48%);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 40px 0 0 0; /* remove side padding */
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 0 20px;
+  justify-content: space-between; /* spread evenly, remove huge gap */
+}
+
+.footer-column {
+  flex: 1 0 200px; /* allow shrinking so columns stay close */
+  max-width: 300px; /* About column won’t stretch too far */
+  align-self: flex-start;
+}
+
+
+
+
+
+/* Footer headings */
+.footer-title {
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #000;
+}
+
+/* Paragraphs inside columns */
+.footer-text {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+/* Highlighted text */
+.footer-text.highlight {
+  color: #ffee00;
+}
+
+/* Links in columns */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #02ffbc;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffa500;
+}
+
+/* Footer Bottom Container */
+.footer-bottom {
+  margin-top: 30px;
+  width: 100%;
+}
+
+/* Full-width privacy bar */
+.privacies {
+  width: 100vw; /* stretch full viewport width */
+  position: relative;
+  left: 0;
+  margin-bottom: -1px;
+  background-color: #ffa500;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 12px;
+}
+
+.privacies a {
+  color: #000;
+  text-decoration: none;
+  margin: 0 5px;
+  transition: color 0.3s ease;
+}
+
+.privacies a:hover {
+  color: #ff0202;
+}
+
+/* Full-width copyright bar */
+.copy {
+  width: 100vw; /* stretch full viewport width */
+  position: relative;
+  left: 0;
+  background-color: white;
+  color: black;
+  text-align: left;
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0; /* remove top margin */
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 15px;
+  }
+
+  .footer-column {
+    min-width: 100%;
+  }
+
+  .footer-text,
+  .footer-links a {
+    font-size: 12px;
+  }
+
+  .privacies,
+  .copy {
+    width: 100vw;
+    padding: 8px 0;
+  }
+}
+
