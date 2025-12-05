@@ -92,8 +92,11 @@
       </div>
 
       <!-- Call-to-Action Button -->
-      <div class="cta-button">
-        <a href="contact.php">Contact Me</a>
+      <div class="hero-buttons">
+        <a href="contact.php" class="cta-button">Contact Me</a>
+        <a href="assests/Alex_Chege_Kihara_CV.pdf" download>
+          <button class="download-cv-btn">Download My CV</button>
+        </a>
       </div>
     </div>
 
