@@ -1,44 +1,40 @@
 <?php
-// Initialize the variable for messages
+// Initialize message variable
 $formMessage = "";
+
+// Include the database connection
+include 'db_connect.php';
 
 // Process form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // 1. CONNECT TO DATABASE
-    $connection = new mysqli("localhost", "root", "", "portfolio");
+    // 1. GET VALUES
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $subject = trim($_POST['subject']);
+    $message = trim($_POST['message']);
 
-    if ($connection->connect_error) {
-        $formMessage = "<span style='color:red;'>Connection failed: " . $connection->connect_error . "</span>";
+    // 2. Server-side validation
+    if (empty($name) || empty($email) || empty($subject) || empty($message)) {
+        $formMessage = "<span style='color:red;'>All fields are required!</span>";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $formMessage = "<span style='color:red;'>Enter a valid email address.</span>";
     } else {
+        // 3. Prepare and execute safe insert
+        $stmt = $connection->prepare("INSERT INTO contact_messages (full_name, email, subject, message) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param("ssss", $name, $email, $subject, $message);
 
-        // 2. GET VALUES
-        $name = trim($_POST['name']);
-        $email = trim($_POST['email']);
-        $subject = trim($_POST['subject']);
-        $message = trim($_POST['message']);
-
-        // Server-side validation
-        if (empty($name) || empty($email) || empty($subject) || empty($message)) {
-            $formMessage = "<span style='color:red;'>All fields are required!</span>";
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $formMessage = "<span style='color:red;'>Enter a valid email address.</span>";
+        if ($stmt->execute()) {
+            $formMessage = "<span style='color:green;'>Message Sent Successfully! 🎉</span>";
         } else {
-            // 3. PREPARE AND EXECUTE INSERT (Safer)
-            $stmt = $connection->prepare("INSERT INTO contact_messages (full_name, email, subject, message) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param("ssss", $name, $email, $subject, $message);
-
-            if ($stmt->execute()) {
-                $formMessage = "<span style='color:green;'>Message Sent Successfully! 🎉</span>";
-            } else {
-                $formMessage = "<span style='color:red;'>Error: " . $stmt->error . "</span>";
-            }
-
-            $stmt->close();
+            $formMessage = "<span style='color:red;'>Error: " . $stmt->error . "</span>";
         }
 
-        $connection->close();
+        $stmt->close();
     }
+
+    // Close the connection
+    $connection->close();
 }
 ?>
 
