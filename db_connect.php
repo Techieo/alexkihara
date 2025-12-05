@@ -14,7 +14,7 @@ $remoteConfig = [
     "host" => "sql100.infinityfree.com",
     "user" => "if0_40605830",
     "password" => "57B9WckMk2",
-    "database" => "if0_40605830_XXX"
+    "database" => "if0_40605830_portfolio"
 ];
 
 // Try connecting to localhost first
