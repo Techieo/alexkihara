@@ -68,26 +68,25 @@
 
       <div class="hero-description">
         <p>
-          Driven by curiosity and crafted by ambition, Alex Kihara is a
-          rising force in the world of technology. With a passion for clean
-          code and a flair for eye-catching design, he brings ideas to life
-          through digital experiences that are both functional and visually
-          engaging. From websites to systems, each project reflects his
-          dedication to growth, innovation, and excellence.
+          Driven by curiosity, creativity, and a strong passion for technology,
+          Alex Chege Kihara is an IT professional focused on building practical and impactful digital 
+          solutions. He specializes in web development, system design, graphic design, and IT support, 
+          combining technical skill with a problem-solving mindset to deliver reliable and user-centered
+          solutions.
         </p>
         <p>
-          Alex doesn’t just chase trends — he studies, experiments, and
-          builds wind leveling up his skills.
+          His work spans across developing websites, designing visual identities, building management systems,  
+          and supporting technical infrastructures. Each project reflects a commitment to clean execution, 
+          continuous improvement, and functional design that meets real-world needs.
         </p>
         <p>
-          Tech isn’t just a career path for him — it's a personal journey.
-          This portfolio isn’t just a collection of work — it’s a snapshot
-          of a developer in motion, evolving with every line of code. For
-          Alex Kihara, the goal is clear: to keep learning, keep building,
-          and leave a meaningful mark in the digital world.
+          Alex is particularly passionate about transforming ideas into working systems — from concept to 
+          deployment — ensuring that every solution is both efficient and visually engaging. His portfolio 
+          highlights a growing body of work shaped by hands-on experience, experimentation, and a drive for 
+          excellence in the tech space.
         </p>
         <p>
-          <strong>Web Design · Graphic Design · Posters & Logos · Personal Projects</strong>
+          <strong>Web Dev · Systems · IT Support · Databases · Design · Networking</strong>
         </p>
       </div>
 
